@@ -1,0 +1,25 @@
+# macOS / Windows / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / wrangler
+node_modules/
+npm-debug.log*
+package-lock.json
+.wrangler/
+.dev.vars
+.env
+.env.*
+
+# 로컬 검증 산출물
+verify/
+verify-out/
+*.log
