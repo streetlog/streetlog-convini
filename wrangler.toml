@@ -2,10 +2,7 @@ name = "streetlog-convini"
 compatibility_date = "2026-12-01"
 pages_build_output_dir = "public"
 
-# 실시간 랭킹·찜 코드 공유를 쓰려면 Cloudflare Pages > Settings > Functions >
-# KV namespace bindings 에서 WISHLIST_KV 를 연결하고, 아래 주석을 풀어 id 를 채우세요.
-# KV 가 없어도 사이트는 로컬 집계·로컬 찜 코드로 정상 동작합니다.
-#
-# [[kv_namespaces]]
-# binding = "WISHLIST_KV"
-# id = "<KV_NAMESPACE_ID>"
+# 실시간 랭킹·찜 코드 공유용 Cloudflare KV (대시보드 Workers KV > streetlog-convini-kv)
+[[kv_namespaces]]
+binding = "WISHLIST_KV"
+id = "7cbbd9af7a674baaa641e50a5d3b4364"
