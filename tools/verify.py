@@ -164,9 +164,10 @@ def phase_desktop(p):
     check("홈: 히어로 부제 블록 줄바꿈", page.evaluate(
         "() => Array.from(document.querySelectorAll('.hero-lede .lede-line')).map(e => getComputedStyle(e).display).join(',')"
     ) == "block,block,block")
-    check("홈: 히어로 부제 69가지", "69가지" in lede_text, lede_text[:120])
-    check("홈: 히어로 부제 가격 변동 안내", "가격과 구성은 매장과 시기에 따라 변동될 수 있습니다" in lede_text, lede_text[-120:])
-    check("홈: 히어로 부제 세련된 문구", "여행지에서 하루에도 몇 번씩 문을 열게 되는 식당" in lede_text, lede_text[:120])
+    check("홈: 히어로 부제 고정 숫자 없음", "69가지" not in lede_text and "69" not in lede_text, lede_text[:120])
+    check("홈: 히어로 부제 인기 아이템 문구", "고민 없이 고를 수 있게 인기 아이템만 쏙 추렸어요" in lede_text, lede_text[:120])
+    check("홈: 히어로 부제 가격 변동 안내", "매장과 시기에 따라 가격·구성은 변동될 수 있습니다" in lede_text, lede_text[-120:])
+    check("홈: 히어로 부제 리드 문구", "여행지에서 하루에도 몇 번씩 들르게 되는 편의점" in lede_text, lede_text[:120])
     check("홈: 히어로 구문구 제거", "세븐일레븐부터 미니스톱까지" not in lede_text, lede_text[:120])
     label = page.locator(".rb-title").inner_text().replace("\n", " ").strip()
     check("홈: 랭킹 제목", label == "실시간 베스트 Top 10", label)
