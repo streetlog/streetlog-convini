@@ -8,11 +8,13 @@
      COPY — 문구를 바꿀 때 이 블록만 고치면 됩니다.
      ------------------------------------------------------------------ */
   const COPY = {
-    rankingLabel: '실시간 주문 베스트 TOP 10',
+    rankingLabel: '실시간 베스트 Top 10',
     rankingLive: '실시간 집계',
     rankingSub: '쿠팡·네이버 링크 클릭 +2점, 찜 +1점으로 실시간 집계됩니다.',
     heroTitle: '일본 편의점<br><em>도감</em>',
-    heroLede: '세븐일레븐부터 미니스톱까지.<br>일본 편의점에서 실제로 사 먹는 <strong>69가지</strong>를 사진과 일본어 이름, 가격, 구매 팁으로 정리했습니다.',
+    heroLead: '여행지에서 하루에도 몇 번씩 문을 열게 되는 식당, 편의점.',
+    heroBody: '세븐일레븐·패밀리마트·로손·미니스톱에서 꼭 사야 할 <strong>69가지</strong>를 실물 사진과 일본어 이름, 구매 팁으로 골랐습니다.',
+    heroNote: '가격과 구성은 매장과 시기에 따라 변동될 수 있습니다.',
     feedTitle: '상품 둘러보기',
     feedSide: '매장과 카테고리를 좁혀 보세요. 사진을 누르면 상세 설명이 열립니다.',
     instaTitle: '추천 인스타그램 콘텐츠',
@@ -147,15 +149,15 @@
 
   function storeEn(it) { return STORE_EN[it.store] || it.store; }
 
-  function tickHTML(r) {
+  function boardRowHTML(r) {
     const it = byId[r.id];
     if (!it) return '';
     const arrow = r.delta > 0 ? '▲' + r.delta : (r.delta < 0 ? '▼' + Math.abs(r.delta) : '');
-    return '<button class="tick" type="button" data-open-item="' + it.id + '">' +
-      '<span class="tick-rank">' + String(r.rank || 0).padStart(2, '0') + '</span>' +
-      '<span class="tick-name">' + esc(it.name) + '</span>' +
-      '<span class="tick-store">' + esc(storeEn(it)) + '</span>' +
-      (arrow ? '<span class="tick-move">' + arrow + '</span>' : '') +
+    return '<button class="rb-row" type="button" data-open-item="' + it.id + '">' +
+      '<span class="rb-rank">' + String(r.rank || 0).padStart(2, '0') + '</span>' +
+      '<span class="rb-thumb"><img src="' + it.img + '" alt="" loading="lazy"></span>' +
+      '<span class="rb-info"><span class="rb-name">' + esc(it.name) + '</span>' +
+      '<span class="rb-store">' + esc(storeEn(it)) + (arrow ? '<em class="rb-move">' + arrow + '</em>' : '') + '</span></span>' +
       '</button>';
   }
   function rankItemHTML(r) {
@@ -175,12 +177,9 @@
   async function paintRankings() {
     const data = await fetchRanking();
     rankData = data;
-    const track = $('#tickerTrack');
-    const time = $('#tickerTime');
-    if (track) {
-      const html = data.items.map(tickHTML).join('');
-      track.innerHTML = html + '<span class="ticker-dup" aria-hidden="true">' + html + '</span>';
-    }
+    const board = $('#rankBoard');
+    const time = $('#rankTime');
+    if (board) board.innerHTML = data.items.map(boardRowHTML).join('');
     if (time) time.textContent = COPY.rankingLive + ' · ' + nowHM(data.updatedAt);
     if (!$('#rankOverlay').hidden) paintDrawer();
   }
@@ -333,7 +332,11 @@
       '<div class="wrap"><div class="hero">' +
       '<div class="hero-copy"><p class="eyebrow">Streetlog Convini — ' + esc(D.meta.updated.slice(0, 4)) + '</p>' +
       '<h1>' + COPY.heroTitle + '</h1>' +
-      '<p class="hero-lede">' + COPY.heroLede + '</p>' +
+      '<p class="hero-lede">' +
+      '<span class="lede-line lede-lead">' + COPY.heroLead + '</span>' +
+      '<span class="lede-line lede-body">' + COPY.heroBody + '</span>' +
+      '<span class="lede-line lede-note">' + COPY.heroNote + '</span>' +
+      '</p>' +
       '<p class="disclosure">' + esc(D.meta.disclosure) + '</p>' +
       '<div class="hero-steps">' +
       '<div><b>01</b><span>매장 고르기</span></div>' +
@@ -341,12 +344,17 @@
       '<div><b>03</b><span>찜하고 공유</span></div>' +
       '</div></div></div></div>' +
 
-      '<section class="ticker" aria-label="' + esc(COPY.rankingLabel) + '">' +
-      '<div class="wrap ticker-in">' +
-      '<div class="ticker-label"><span class="live-dot"></span>' + esc(COPY.rankingLabel) +
-      '<span class="ticker-time" id="tickerTime">' + COPY.rankingLive + '</span>' +
-      '<button type="button" data-open-rank="all">전체 순위</button></div>' +
-      '<div class="ticker-view"><div class="ticker-mask"><div class="ticker-track" id="tickerTrack"></div></div></div>' +
+      '<section class="rankboard" id="ranking" aria-labelledby="rankBoardTitle">' +
+      '<div class="wrap">' +
+      '<div class="rb-head">' +
+      '<div><p class="eyebrow">Live ranking</p>' +
+      '<h2 class="rb-title" id="rankBoardTitle"><span class="live-dot" aria-hidden="true"></span>실시간 베스트 <em>Top 10</em></h2></div>' +
+      '<div class="rb-side"><span class="rb-time" id="rankTime">' + COPY.rankingLive + '</span>' +
+      '<button class="rb-all" type="button" data-open-rank="all">전체 순위</button></div>' +
+      '</div>' +
+      '<div class="rb-grid" id="rankBoard"></div>' +
+      '<button class="rb-toggle" type="button" id="rankToggle" aria-expanded="false" aria-controls="rankBoard">6~10위 더 보기</button>' +
+      '<p class="rb-note">' + esc(COPY.rankingSub) + '</p>' +
       '</div></section>' +
 
       '<section class="feed" id="feed"><div class="wrap">' +
@@ -382,6 +390,25 @@
     paintRankings();
   }
 
+  function syncChipHint(el) {
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    const overflowing = max > 2;
+    el.classList.toggle('has-more', overflowing && el.scrollLeft < max - 2);
+    el.classList.toggle('has-prev', overflowing && el.scrollLeft > 2);
+  }
+  function syncChipHints() {
+    ['#storeChips', '#catChips'].forEach(sel => {
+      const el = $(sel);
+      if (!el) return;
+      if (!el._hintBound) {
+        el._hintBound = true;
+        el.addEventListener('scroll', () => syncChipHint(el), { passive: true });
+      }
+      syncChipHint(el);
+    });
+  }
+
   function renderFilters() {
     $('#storeChips').innerHTML = D.stores.map(s => {
       const n = s.id === 'all' ? TOTAL : items.filter(it => it.store === s.name).length;
@@ -401,6 +428,7 @@
     $('#ltdChip').setAttribute('aria-pressed', state.ltd ? 'true' : 'false');
     const reset = $('#filterReset');
     if (reset) reset.hidden = !(state.store !== STORE_ALL || state.cat !== CAT_ALL || state.pb || state.ltd || state.q);
+    syncChipHints();
   }
 
   function buyHTML(it, cls) {
@@ -606,6 +634,13 @@
       renderGrid(); return;
     }
     if (t.closest('#moreBtn')) { state.limit += 24; renderGrid(); return; }
+    if (t.closest('#rankToggle')) {
+      const btn = t.closest('#rankToggle');
+      const open = $('#ranking').classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '6~10위 접기' : '6~10위 더 보기';
+      return;
+    }
 
     const open = t.closest('[data-open-item]');
     if (open) {
@@ -686,6 +721,8 @@
   }
 
   setInterval(function () { if (!document.hidden) paintRankings(); }, 60000);
+
+  window.addEventListener('resize', syncChipHints);
 
   window.addEventListener('storage', function (e) {
     if (e.key === K_WISH) {

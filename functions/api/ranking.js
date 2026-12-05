@@ -1,5 +1,5 @@
 /**
- * Cloudflare Pages Functions — 편의점 도감 랭킹 (실시간 주문 베스트 TOP 10)
+ * Cloudflare Pages Functions — 편의점 도감 랭킹 (실시간 베스트 Top 10)
  * KV 바인딩: WISHLIST_KV (Pages > Settings > Functions > KV namespace bindings)
  * KV가 없으면 { ok:false, fallback:true } 를 돌려주고, 프런트가 로컬 집계로 대체합니다.
  */

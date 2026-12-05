@@ -147,8 +147,8 @@ def phase_desktop(p):
     browser, ctx, page = launch(p)
     page.goto(BASE, wait_until="load")
     page.wait_for_timeout(1500)
-    page.wait_for_selector(".ticker-label")
-    first_tick = page.locator(".tick-name").first.inner_text()
+    page.wait_for_selector(".rb-row")
+    first_tick = page.locator(".rb-name").first.inner_text()
 
     check("홈: 브랜드", "STREETLOG" in page.locator(".wordmark").inner_text().replace("\n", " "),
           page.locator(".wordmark").inner_text().replace("\n", " "))
@@ -158,11 +158,32 @@ def phase_desktop(p):
     check("홈: 표지 카드 없음", page.locator(".cover").count() == 0, page.locator(".cover").count())
     check("홈: 히어로 1단", page.evaluate("getComputedStyle(document.querySelector('.hero')).display") == "block",
           page.evaluate("getComputedStyle(document.querySelector('.hero')).display"))
-    lede_html = page.locator(".hero-lede").inner_html()
-    check("홈: 히어로 부제 2줄", "<br>" in lede_html and "세븐일레븐부터 미니스톱까지." in lede_html, lede_html[:160])
-    label = page.locator(".ticker-label").inner_text().replace("\n", " ")
-    check("홈: 랭킹 문구", "실시간 주문 베스트 TOP 10" in label, label)
-    check("홈: 티커 10개 이상", page.locator(".tick").count() >= 10, page.locator(".tick").count())
+    lede_text = page.locator(".hero-lede").inner_text().replace("\n", " ")
+    lines = page.locator(".hero-lede .lede-line")
+    check("홈: 히어로 부제 3줄 구성", lines.count() == 3, lines.count())
+    check("홈: 히어로 부제 블록 줄바꿈", page.evaluate(
+        "() => Array.from(document.querySelectorAll('.hero-lede .lede-line')).map(e => getComputedStyle(e).display).join(',')"
+    ) == "block,block,block")
+    check("홈: 히어로 부제 69가지", "69가지" in lede_text, lede_text[:120])
+    check("홈: 히어로 부제 가격 변동 안내", "가격과 구성은 매장과 시기에 따라 변동될 수 있습니다" in lede_text, lede_text[-120:])
+    check("홈: 히어로 부제 세련된 문구", "여행지에서 하루에도 몇 번씩 문을 열게 되는 식당" in lede_text, lede_text[:120])
+    check("홈: 히어로 구문구 제거", "세븐일레븐부터 미니스톱까지" not in lede_text, lede_text[:120])
+    label = page.locator(".rb-title").inner_text().replace("\n", " ").strip()
+    check("홈: 랭킹 제목", label == "실시간 베스트 Top 10", label)
+    check("홈: 실시간 랭킹 보드 10줄", page.locator("#rankBoard .rb-row").count() == 10, page.locator("#rankBoard .rb-row").count())
+    rank_nums = page.eval_on_selector_all("#rankBoard .rb-rank", "els => els.map(e => e.textContent.trim()).join(',')")
+    check("홈: 랭킹 번호 01~10", rank_nums == ",".join(f"{i:02d}" for i in range(1, 11)), rank_nums)
+    check("홈: 랭킹 이름·매장 잘림 없음", page.evaluate(
+        "() => Array.from(document.querySelectorAll('#rankBoard .rb-row')).filter(r => {"
+        " const n = r.querySelector('.rb-name'), s = r.querySelector('.rb-store');"
+        " return n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 1 || s.scrollWidth > s.clientWidth + 1; }).length"
+    ) == 0)
+    check("홈: 랭킹 기준 시각", "실시간 집계" in page.locator("#rankTime").inner_text(), page.locator("#rankTime").inner_text())
+    check("홈: 필터 칩 한 줄 고정", page.evaluate(
+        "() => ['#storeChips','#catChips'].every(sel => getComputedStyle(document.querySelector(sel)).flexWrap === 'nowrap')"))
+    chip_tops = page.evaluate(
+        "() => ['#storeChips','#catChips'].map(sel => new Set(Array.from(document.querySelectorAll(sel + ' .chip')).map(c => Math.round(c.getBoundingClientRect().top))).size)")
+    check("홈: 필터 칩 줄바꿈 없음", chip_tops == [1, 1], chip_tops)
     check("홈: 카드 24개(1페이지)", page.locator(".card").count() == 24, page.locator(".card").count())
     check("홈: 가로 스크롤 없음", overflow(page) <= 1, overflow(page))
     check("홈: 수익화 고지", "수수료를 제공받습니다" in page.content())
@@ -254,7 +275,7 @@ def phase_desktop(p):
     page.wait_for_selector("#rankOverlay:not([hidden])")
     page.wait_for_timeout(500)
     check("랭킹: TOP 10", page.locator(".rank-item").count() == 10, page.locator(".rank-item").count())
-    check("랭킹: 제목", "실시간 주문 베스트 TOP 10" in page.locator("#rankTitle").inner_text())
+    check("랭킹: 제목", "실시간 베스트 Top 10" in page.locator("#rankTitle").inner_text(), page.locator("#rankTitle").inner_text())
     page.screenshot(path=os.path.join(SHOTS, "desktop-ranking.png"))
     page.locator("[data-close-rank]").click()
     page.wait_for_timeout(300)
@@ -342,12 +363,12 @@ def phase_server_api():
     with sync_playwright() as p:
         browser, ctx, page = launch(p, api=handler)
         page.goto(BASE, wait_until="load")
-        page.wait_for_selector(".tick")
+        page.wait_for_selector(".rb-row")
         page.wait_for_timeout(800)
         name = page.evaluate("window.STREETLOG_CONVINI.byId['%s'].name" % ids[0])
-        check("서버 랭킹: 1위 반영", page.locator(".tick-name").first.inner_text() == name,
-              page.locator(".tick-name").first.inner_text())
-        check("서버 랭킹: 등락 표시", page.locator(".tick-move").first.inner_text().startswith("▲"))
+        check("서버 랭킹: 1위 반영", page.locator(".rb-name").first.inner_text() == name,
+              page.locator(".rb-name").first.inner_text())
+        check("서버 랭킹: 등락 표시", page.locator(".rb-move").first.inner_text().startswith("▲"))
         page.locator(".card").first.click()
         page.wait_for_timeout(300)
         page.locator("#itemOverlay [data-wish]").click()
@@ -377,7 +398,44 @@ def phase_mobile():
         check("모바일: 가로 스크롤 없음", overflow(page) <= 1, overflow(page))
         check("모바일: 카드 2열", page.locator(".grid").evaluate(
             "el => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2)
+        vis = page.evaluate("() => Array.from(document.querySelectorAll('#rankBoard .rb-row')).filter(r => r.offsetParent !== null).length")
+        check("모바일: 랭킹 1~5위 즉시 노출", vis == 5, vis)
+        check("모바일: 랭킹 이름 잘림 없음", page.evaluate(
+            "() => Array.from(document.querySelectorAll('#rankBoard .rb-row')).filter(r => {"
+            " const n = r.querySelector('.rb-name'), s = r.querySelector('.rb-store');"
+            " return n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 1 || s.scrollWidth > s.clientWidth + 1; }).length"
+        ) == 0)
+        check("모바일: 랭킹 번호 크기", page.evaluate(
+            "() => parseFloat(getComputedStyle(document.querySelector('#rankBoard .rb-rank')).fontSize)") >= 18,
+            page.evaluate("() => getComputedStyle(document.querySelector('#rankBoard .rb-rank')).fontSize"))
+        page.locator("#ranking").screenshot(path=os.path.join(SHOTS, "mobile-ranking.png"))
+        page.locator("#rankToggle").click()
+        page.wait_for_timeout(400)
+        vis2 = page.evaluate("() => Array.from(document.querySelectorAll('#rankBoard .rb-row')).filter(r => r.offsetParent !== null).length")
+        check("모바일: 전체 순위 펼침", vis2 == 10, vis2)
+        check("모바일: 펼침 버튼 상태", page.locator("#rankToggle").get_attribute("aria-expanded") == "true")
+        page.locator("#ranking").screenshot(path=os.path.join(SHOTS, "mobile-ranking-open.png"))
+        page.locator("#rankToggle").click()
+        page.wait_for_timeout(300)
+        chips = page.evaluate(
+            "() => ['#storeChips','#catChips'].map(sel => { const el = document.querySelector(sel);"
+            " const tops = new Set(Array.from(el.querySelectorAll('.chip')).map(c => Math.round(c.getBoundingClientRect().top)));"
+            " return {wrap: getComputedStyle(el).flexWrap, scroll: el.scrollWidth > el.clientWidth + 2, rows: tops.size, h: Math.round(el.getBoundingClientRect().height)}; })")
+        check("모바일: 매장 칩 한 줄·가로 스크롤", chips[0]["wrap"] == "nowrap" and chips[0]["rows"] == 1 and chips[0]["scroll"] and chips[0]["h"] <= 36, chips[0])
+        check("모바일: 카테고리 칩 한 줄·가로 스크롤", chips[1]["wrap"] == "nowrap" and chips[1]["rows"] == 1 and chips[1]["scroll"] and chips[1]["h"] <= 36, chips[1])
         page.screenshot(path=os.path.join(SHOTS, "mobile-home.png"))
+        page.evaluate("() => { const el = document.querySelector('#feed'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 70); }")
+        page.wait_for_timeout(400)
+        page.locator(".filter-bar").screenshot(path=os.path.join(SHOTS, "mobile-filter.png"))
+        page.locator("#storeChips [data-store='로손']").click()
+        page.wait_for_timeout(400)
+        chips2 = page.evaluate(
+            "() => { const el = document.querySelector('#storeChips');"
+            " return {rows: new Set(Array.from(el.querySelectorAll('.chip')).map(c => Math.round(c.getBoundingClientRect().top))).size,"
+            " active: el.querySelector('.chip.active') ? el.querySelector('.chip.active').textContent.trim() : ''}; }")
+        check("모바일: 매장 선택 후에도 한 줄", chips2["rows"] == 1 and chips2["active"].startswith("로손"), chips2)
+        page.locator("#filterReset").click()
+        page.wait_for_timeout(300)
         page.locator(".card").first.click()
         page.wait_for_timeout(600)
         check("모바일: 상세 열림", page.locator("#itemOverlay").is_visible())
