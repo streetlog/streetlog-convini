@@ -174,6 +174,10 @@ def phase_desktop(p):
     check("홈: 실시간 랭킹 보드 10줄", page.locator("#rankBoard .rb-row").count() == 10, page.locator("#rankBoard .rb-row").count())
     rank_nums = page.eval_on_selector_all("#rankBoard .rb-rank", "els => els.map(e => e.textContent.trim()).join(',')")
     check("홈: 랭킹 번호 01~10", rank_nums == ",".join(f"{i:02d}" for i in range(1, 11)), rank_nums)
+    rank_stores = page.eval_on_selector_all("#rankBoard .rb-store", "els => els.map(e => e.textContent.trim())")
+    check("홈: 랭킹 Top 10 매장별 균형", len(set(rank_stores)) >= 3
+          and max(sum(1 for s in rank_stores if s.startswith(b)) for b in ("7-ELEVEN", "FAMILYMART", "LAWSON", "MINISTOP")) <= 4,
+          rank_stores)
     check("홈: 랭킹 이름·매장 잘림 없음", page.evaluate(
         "() => Array.from(document.querySelectorAll('#rankBoard .rb-row')).filter(r => {"
         " const n = r.querySelector('.rb-name'), s = r.querySelector('.rb-store');"

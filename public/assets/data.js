@@ -97,7 +97,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/112539/DC57CE65168DA9869619A580A4822CC6.jpg",
    "seq": 1,
    "mark": "스",
-   "base": 980
+   "base": 900
   },
   {
    "id": "cv-017",
@@ -116,7 +116,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/115722/8B8B3562E4AA1C0953BA6E6F12D30C6E.jpg",
    "seq": 2,
    "mark": "휘",
-   "base": 940
+   "base": 580
   },
   {
    "id": "cv-010",
@@ -135,7 +135,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/290590/125C4883A8D2295CE4F57D100B6808EF.jpg",
    "seq": 3,
    "mark": "7",
-   "base": 900
+   "base": 820
   },
   {
    "id": "cv-011",
@@ -154,7 +154,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/304293/A60FAF32F2C5FD09E751711407194DE1.jpg",
    "seq": 4,
    "mark": "고",
-   "base": 860
+   "base": 572
   },
   {
    "id": "cv-012",
@@ -173,7 +173,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/304299/D09B5899653684769B6B2590ACC5F16B.jpg",
    "seq": 5,
    "mark": "훈",
-   "base": 820
+   "base": 564
   },
   {
    "id": "cv-021",
@@ -192,7 +192,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/304292/231E9987B9E8BA9A344162159AE422B7.jpg",
    "seq": 6,
    "mark": "밀",
-   "base": 780
+   "base": 556
   },
   {
    "id": "cv-013",
@@ -211,7 +211,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/150859/9445F3E719A28BE7A4A44CC0A7266149.jpg",
    "seq": 7,
    "mark": "숯",
-   "base": 740
+   "base": 548
   },
   {
    "id": "cv-014",
@@ -230,7 +230,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/120069/2A340A6D04A4A7AB24BD9A21848F8554.jpg",
    "seq": 8,
    "mark": "맛",
-   "base": 700
+   "base": 540
   },
   {
    "id": "cv-015",
@@ -249,7 +249,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/150886/D2E3F85EB937F3742AB07C5DD4077274.jpg",
    "seq": 9,
    "mark": "치",
-   "base": 660
+   "base": 532
   },
   {
    "id": "cv-001",
@@ -268,7 +268,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/054182/59E873257BFA3AB5D32D49842A298982.jpg",
    "seq": 10,
    "mark": "타",
-   "base": 620
+   "base": 740
   },
   {
    "id": "cv-002",
@@ -287,7 +287,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/054178/4CBD516A06CC60EA220C07BA8FBA2ED1.jpg",
    "seq": 11,
    "mark": "후",
-   "base": 580
+   "base": 524
   },
   {
    "id": "cv-003",
@@ -306,7 +306,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/054181/7C65CD1C37EC815CC66504C3EE7296C5.jpg",
    "seq": 12,
    "mark": "치",
-   "base": 540
+   "base": 516
   },
   {
    "id": "cv-004",
@@ -325,7 +325,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/040316/F5473C9BF49FF927824E85687C3CE11D.jpg",
    "seq": 13,
    "mark": "데",
-   "base": 500
+   "base": 508
   },
   {
    "id": "cv-005",
@@ -344,7 +344,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/043694/0F74F0DD4722860F07061ED99A42597B.jpg",
    "seq": 14,
    "mark": "에",
-   "base": 470
+   "base": 500
   },
   {
    "id": "cv-006",
@@ -363,7 +363,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/042351/71BA3087131AC1CD6172FE3814539951.jpg",
    "seq": 15,
    "mark": "다",
-   "base": 440
+   "base": 492
   },
   {
    "id": "cv-007",
@@ -382,7 +382,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/092128/3176ABEF50C8B0343A66CEE111F2E388.jpg",
    "seq": 16,
    "mark": "교",
-   "base": 410
+   "base": 484
   },
   {
    "id": "cv-008",
@@ -401,7 +401,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/091014/AF0544A66446972070F3DA8073960D77.jpg",
    "seq": 17,
    "mark": "고",
-   "base": 380
+   "base": 476
   },
   {
    "id": "cv-009",
@@ -420,7 +420,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/410211/FD6A430C2F26A7657CD4F7E4205479AB.jpg",
    "seq": 18,
    "mark": "7",
-   "base": 350
+   "base": 468
   },
   {
    "id": "cv-083",
@@ -439,7 +439,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/044791/036D2F7A6DF1F7BD52337C6AB5D4D398.jpg",
    "seq": 19,
    "mark": "테",
-   "base": 320
+   "base": 460
   },
   {
    "id": "cv-084",
@@ -458,7 +458,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/101872/A70B79083C4CD8F0FBF7A09DF77055F3.jpg",
    "seq": 20,
    "mark": "7",
-   "base": 300
+   "base": 452
   },
   {
    "id": "cv-018",
@@ -477,7 +477,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/450472/78F5200D66343E66B280812F3E428BF6.jpg",
    "seq": 21,
    "mark": "2",
-   "base": 280
+   "base": 444
   },
   {
    "id": "cv-019",
@@ -496,7 +496,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/450455/F8F37B30E59E03E9A012ACCE93353334.jpg",
    "seq": 22,
    "mark": "7",
-   "base": 260
+   "base": 436
   },
   {
    "id": "cv-020",
@@ -515,7 +515,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://img-afd.7api-01.dp1.sej.co.jp/item-image/140469/AD9B8C5B9409AA25ACF610D38ECD9738.jpg",
    "seq": 23,
    "mark": "세",
-   "base": 240
+   "base": 428
   },
   {
    "id": "cv-040",
@@ -534,7 +534,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/1945027.jpg",
    "seq": 24,
    "mark": "가",
-   "base": 220
+   "base": 780
   },
   {
    "id": "cv-041",
@@ -553,7 +553,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/1945119.jpg",
    "seq": 25,
    "mark": "무",
-   "base": 200
+   "base": 420
   },
   {
    "id": "cv-042",
@@ -572,7 +572,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/1944037.jpg",
    "seq": 26,
    "mark": "모",
-   "base": 190
+   "base": 412
   },
   {
    "id": "cv-048",
@@ -591,7 +591,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/1313109.jpg",
    "seq": 27,
    "mark": "츠",
-   "base": 180
+   "base": 404
   },
   {
    "id": "cv-049",
@@ -610,7 +610,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/1910582.jpg",
    "seq": 28,
    "mark": "코",
-   "base": 170
+   "base": 396
   },
   {
    "id": "cv-030",
@@ -629,7 +629,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/0253116.jpg",
    "seq": 29,
    "mark": "파",
-   "base": 160
+   "base": 980
   },
   {
    "id": "cv-031",
@@ -648,7 +648,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/0256254.jpg",
    "seq": 30,
    "mark": "파",
-   "base": 150
+   "base": 388
   },
   {
    "id": "cv-032",
@@ -667,7 +667,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/0251174.jpg",
    "seq": 31,
    "mark": "아",
-   "base": 140
+   "base": 380
   },
   {
    "id": "cv-033",
@@ -686,7 +686,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/0252867.jpg",
    "seq": 32,
    "mark": "해",
-   "base": 130
+   "base": 372
   },
   {
    "id": "cv-034",
@@ -705,7 +705,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/0240161.jpg",
    "seq": 33,
    "mark": "쥬",
-   "base": 120
+   "base": 364
   },
   {
    "id": "cv-082",
@@ -724,7 +724,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/0254489.jpg",
    "seq": 34,
    "mark": "점",
-   "base": 115
+   "base": 356
   },
   {
    "id": "cv-085",
@@ -743,7 +743,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/0252102.jpg",
    "seq": 35,
    "mark": "스",
-   "base": 110
+   "base": 348
   },
   {
    "id": "cv-035",
@@ -762,7 +762,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/0910538.jpg",
    "seq": 36,
    "mark": "코",
-   "base": 105
+   "base": 660
   },
   {
    "id": "cv-036",
@@ -781,7 +781,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/0911023.jpg",
    "seq": 37,
    "mark": "햄",
-   "base": 100
+   "base": 340
   },
   {
    "id": "cv-037",
@@ -800,7 +800,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/0410120.jpg",
    "seq": 38,
    "mark": "테",
-   "base": 96
+   "base": 332
   },
   {
    "id": "cv-038",
@@ -819,7 +819,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/0411776.jpg",
    "seq": 39,
    "mark": "고",
-   "base": 92
+   "base": 324
   },
   {
    "id": "cv-039",
@@ -838,7 +838,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/0616461.jpg",
    "seq": 40,
    "mark": "패",
-   "base": 88
+   "base": 316
   },
   {
    "id": "cv-043",
@@ -857,7 +857,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/3451830.jpg",
    "seq": 41,
    "mark": "타",
-   "base": 84
+   "base": 308
   },
   {
    "id": "cv-044",
@@ -876,7 +876,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/1720532.jpg",
    "seq": 42,
    "mark": "이",
-   "base": 80
+   "base": 300
   },
   {
    "id": "cv-045",
@@ -895,7 +895,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/1723465.jpg",
    "seq": 43,
    "mark": "메",
-   "base": 76
+   "base": 292
   },
   {
    "id": "cv-046",
@@ -914,7 +914,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/5831081.jpg",
    "seq": 44,
    "mark": "삿",
-   "base": 72
+   "base": 284
   },
   {
    "id": "cv-047",
@@ -933,7 +933,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/74127900.jpg",
    "seq": 45,
    "mark": "컨",
-   "base": 68
+   "base": 276
   },
   {
    "id": "cv-094",
@@ -952,7 +952,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.family.co.jp/content/dam/family/goods/7450372.jpg",
    "seq": 46,
    "mark": "컨",
-   "base": 64
+   "base": 268
   },
   {
    "id": "cv-069",
@@ -971,7 +971,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.lawson.co.jp/recommend/original/detail/img/l814228.jpg",
    "seq": 47,
    "mark": "모",
-   "base": 60
+   "base": 940
   },
   {
    "id": "cv-070",
@@ -990,7 +990,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.lawson.co.jp/recommend/original/detail/img/l814211.jpg",
    "seq": 48,
    "mark": "모",
-   "base": 57
+   "base": 260
   },
   {
    "id": "cv-071",
@@ -1009,7 +1009,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.lawson.co.jp/recommend/original/detail/img/l788180.jpg",
    "seq": 49,
    "mark": "프",
-   "base": 54
+   "base": 620
   },
   {
    "id": "cv-072",
@@ -1028,7 +1028,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.lawson.co.jp/recommend/original/detail/img/l743293.jpg",
    "seq": 50,
    "mark": "바",
-   "base": 51
+   "base": 860
   },
   {
    "id": "cv-086",
@@ -1047,7 +1047,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.lawson.co.jp/recommend/original/detail/img/l801582.png",
    "seq": 51,
    "mark": "카",
-   "base": 48
+   "base": 252
   },
   {
    "id": "cv-075",
@@ -1066,7 +1066,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.lawson.co.jp/recommend/original/detail/img/l764625.jpg",
    "seq": 52,
    "mark": "발",
-   "base": 45
+   "base": 244
   },
   {
    "id": "cv-060",
@@ -1085,7 +1085,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.lawson.co.jp/recommend/original/detail/img/l801869.jpg",
    "seq": 53,
    "mark": "가",
-   "base": 42
+   "base": 236
   },
   {
    "id": "cv-061",
@@ -1104,7 +1104,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.lawson.co.jp/recommend/original/detail/img/l821054.jpg",
    "seq": 54,
    "mark": "가",
-   "base": 39
+   "base": 228
   },
   {
    "id": "cv-062",
@@ -1123,7 +1123,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.lawson.co.jp/recommend/original/detail/img/l815279.jpg",
    "seq": 55,
    "mark": "큰",
-   "base": 36
+   "base": 220
   },
   {
    "id": "cv-063",
@@ -1142,7 +1142,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.lawson.co.jp/recommend/original/detail/img/l638802.jpg",
    "seq": 56,
    "mark": "츠",
-   "base": 33
+   "base": 212
   },
   {
    "id": "cv-064",
@@ -1161,7 +1161,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.lawson.co.jp/recommend/original/detail/img/l820823.jpg",
    "seq": 57,
    "mark": "고",
-   "base": 30
+   "base": 204
   },
   {
    "id": "cv-065",
@@ -1180,7 +1180,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.lawson.co.jp/recommend/original/detail/img/l819883.jpg",
    "seq": 58,
    "mark": "테",
-   "base": 28
+   "base": 196
   },
   {
    "id": "cv-066",
@@ -1199,7 +1199,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.lawson.co.jp/recommend/original/detail/img/l825025.jpg",
    "seq": 59,
    "mark": "오",
-   "base": 26
+   "base": 188
   },
   {
    "id": "cv-067",
@@ -1218,7 +1218,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.lawson.co.jp/recommend/original/detail/img/l824139.jpg",
    "seq": 60,
    "mark": "오",
-   "base": 24
+   "base": 180
   },
   {
    "id": "cv-068",
@@ -1237,7 +1237,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.lawson.co.jp/recommend/original/detail/img/l826673.jpg",
    "seq": 61,
    "mark": "주",
-   "base": 22
+   "base": 172
   },
   {
    "id": "cv-073",
@@ -1256,7 +1256,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.lawson.co.jp/recommend/original/detail/img/l817755.jpg",
    "seq": 62,
    "mark": "요",
-   "base": 20
+   "base": 164
   },
   {
    "id": "cv-074",
@@ -1275,7 +1275,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.lawson.co.jp/recommend/original/detail/img/l785713.jpg",
    "seq": 63,
    "mark": "골",
-   "base": 18
+   "base": 156
   },
   {
    "id": "cv-080",
@@ -1294,7 +1294,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.ministop.co.jp/syohin/sweets/softcream/gohoubisoft-koiichigo/images/idx_im01.webp",
    "seq": 64,
    "mark": "고",
-   "base": 16
+   "base": 700
   },
   {
    "id": "cv-081",
@@ -1313,7 +1313,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.ministop.co.jp/syohin/sweets/softcream/kinakomochisoft/images/idx_im04.webp",
    "seq": 65,
    "mark": "흑",
-   "base": 14
+   "base": 148
   },
   {
    "id": "cv-090",
@@ -1332,7 +1332,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://www.meiji.co.jp/products/chocolate/assets/img/4902777237596.jpg",
    "seq": 66,
    "mark": "키",
-   "base": 12
+   "base": 140
   },
   {
    "id": "cv-091",
@@ -1351,7 +1351,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://cdn.nissin.com/image?id=13771&s=720",
    "seq": 67,
    "mark": "닛",
-   "base": 10
+   "base": 132
   },
   {
    "id": "cv-092",
@@ -1370,7 +1370,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://cdn.nissin.com/image?id=13920&s=720",
    "seq": 68,
    "mark": "닛",
-   "base": 9
+   "base": 124
   },
   {
    "id": "cv-093",
@@ -1389,7 +1389,7 @@ window.STREETLOG_DATA = {
    "img_src": "https://tshop.r10s.jp/cancan/cabinet/img029/4901777284791.jpg",
    "seq": 69,
    "mark": "호",
-   "base": 8
+   "base": 116
   }
  ]
 };
