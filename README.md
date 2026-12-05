@@ -6,6 +6,18 @@
 - 기능: 매장/카테고리 필터, PB·한정판 필터, 상품 상세 모달, 통합 검색, 실시간 주문 베스트 TOP 10, 찜 목록 + 찜 코드(`SL-XXXXXX`) 공유, 인스타 콘텐츠 섹션
 - 수익화: `links.js` 에 URL을 채우면 카드·상세에 쿠팡/네이버 버튼이 나타납니다.
 
+## 배포 상태 (2026-12-05)
+
+- 라이브: <https://streetlog-convini.pages.dev> (Cloudflare Pages 프로젝트 `streetlog-convini`, 프로덕션 브랜치 `main`)
+- 저장소: <https://github.com/streetlog/streetlog-convini> (Public)
+- KV: `streetlog-convini-kv` — `WISHLIST_KV` 로 바인딩(`wrangler.toml`, id `7cbbd9af7a674baaa641e50a5d3b4364`)
+- 이 프로젝트는 Git 자동 배포가 연결되어 있지 않습니다. 수정 후 반영은 아래처럼 직접 배포합니다.
+
+```bash
+cd site
+npx wrangler pages deploy public --project-name streetlog-convini --branch main
+```
+
 ## 폴더 구조
 
 ```
